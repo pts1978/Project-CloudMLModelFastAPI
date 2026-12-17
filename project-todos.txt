@@ -1,0 +1,67 @@
+project-todos.txt
+Checkliste nach Priorität
+
+HEUTE
+
+[ ] starter/ml/model.py
+    [ ] train_model(...) fertig machen
+    [ ] inference(...) fertig machen
+
+[ ] starter/train_model.py
+    [ ] fehlende Imports ergänzen
+    [ ] Testdaten mit process_data(..., training=False, encoder=..., lb=...) verarbeiten
+    [ ] Modell trainieren
+    [ ] Vorhersagen auf Testdaten erzeugen
+    [ ] Precision / Recall / F1 berechnen
+    [ ] Modell, Encoder und Label-Binarizer speichern
+
+[ ] starter/ml/data.py
+    [ ] testen
+    [ ] falls sklearn meckert: sparse_output=False vs. sparse=False prüfen
+
+[ ] Trainingslauf prüfen
+    [ ] läuft das Training ohne Fehler?
+    [ ] werden Modellartefakte korrekt gespeichert?
+    [ ] sind die Metriken plausibel?
+
+[ ] main.py
+    [ ] FastAPI-App vervollständigen
+    [ ] Modell laden
+    [ ] Prediction-Endpunkt lokal testen
+
+SPÄTER
+
+[ ] Tests
+    [ ] Unit-Tests für Datenverarbeitung / Modellfunktionen
+    [ ] Slice-basierte Modellmetriken
+    [ ] API-Tests für den Endpoint
+
+[ ] CI
+    [ ] GitHub Actions Workflow anlegen oder prüfen
+    [ ] Linting und Tests automatisch ausführen lassen
+
+[ ] Deployment
+    [ ] App deployen
+    [ ] prüfen, ob der öffentliche Endpoint antwortet
+
+[ ] screenshots/
+    [ ] nötige Screenshots für Deployment / API / CI ablegen, falls verlangt
+
+VOR ABGABE
+
+[ ] README.md
+    [ ] Projektbeschreibung
+    [ ] Setup-Anleitung
+    [ ] wie man trainiert
+    [ ] wie man die API startet
+    [ ] Beispielrequest / Beispielresponse
+    [ ] Link zur deployed App, falls gefordert
+
+[ ] Abschlusscheck
+    [ ] läuft Training lokal?
+    [ ] laufen Tests?
+    [ ] läuft API lokal?
+    [ ] läuft CI?
+    [ ] funktioniert Deployment?
+    [ ] ist README vollständig?
+    [ ] sind alle geforderten Artefakte im Repo?
