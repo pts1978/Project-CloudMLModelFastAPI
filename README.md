@@ -46,9 +46,6 @@ Project-CloudMLModelFastAPI-master/
 ├── setup.py
 └── slice_output.txt
 
-Code anzeigen
-Diagramm-SVG herunterladen
-
 Installation & Lokales Setup
 
 1. Repository klonen und in das Verzeichnis wechseln:bash
