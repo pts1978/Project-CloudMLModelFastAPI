@@ -24,10 +24,10 @@ HEUTE
     [x ] werden Modellartefakte korrekt gespeichert?
     [x ] sind die Metriken plausibel?
 
-[ ] main.py
-    [ ] FastAPI-App vervollständigen
-    [ ] Modell laden
-    [ ] Prediction-Endpunkt lokal testen
+[x ] main.py
+    [x ] FastAPI-App vervollständigen
+    [x ] Modell laden
+    [x ] Prediction-Endpunkt lokal testen
 
 SPÄTER
 
