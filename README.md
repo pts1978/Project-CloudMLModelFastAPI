@@ -10,7 +10,7 @@ Diagramm-SVG herunterladen
 Installation & Lokales Setup
 
 1. Repository klonen und in das Verzeichnis wechseln:bash
-git clone <repository-url>
+git clone https://github.com/pts1978/Project-CloudMLModelFastAPI
 cd Project-CloudMLModelFastAPI-master
 Verwende Code mit Vorsicht.
 2. Virtuelle Umgebung erstellen und aktivieren:bash
