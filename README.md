@@ -11,7 +11,7 @@ Installation & Lokales Setup
 
 1. Repository klonen und in das Verzeichnis wechseln:bash
 git clone https://github.com/pts1978/Project-CloudMLModelFastAPI
-cd Project-CloudMLModelFastAPI -master
+cd Project-CloudMLModelFastAPI
 Verwende Code mit Vorsicht.
 2. Virtuelle Umgebung erstellen und aktivieren:bash
 python -m venv venv
