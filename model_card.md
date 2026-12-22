@@ -23,7 +23,7 @@ For additional information see the Model Card paper: https://arxiv.org
 ## Metrics
 * **Metriken (`zero_division=1`):** Precision, Recall und F1-Score (`fbeta_score` mit `beta=1`) – berechnet sowohl global als auch disaggregiert pro Feature-Kategorie (`compute_slice_metrics`).
 * **Gesamtergebnis:** Precision: `0.7448` | Recall: `0.6079` | F1-Score: `0.6694`
-* **Slice-Ergebnisse:** `[Hier Tabelle oder Werte aus slice_metrics inkl. sample_count einfügen]`
+* **Slice-Ergebnisse:** `./slice_output.txt`
 
 ## Ethical Considerations
 * **Fairness-Prüfung:** Über `compute_slice_metrics` werden potenzielle Leistungsunterschiede (Bias) bei sensiblen oder relevanten Merkmalen systematisch sichtbar gemacht.
