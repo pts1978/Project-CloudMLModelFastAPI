@@ -6,7 +6,7 @@ For additional information see the Model Card paper: Mitchell et al., "Model Car
 ## Model Details
 * **Entwickler & Datum:** Truman Sutanto, Dez 2026
 * **Modelltyp & Version:** `RandomForestClassifier` (`scikit-learn`, `random_state=42`, Standard-Hyperparameter), v1.0, binäre Klassifikation.
-* **Lizenz & Kontakt:** LICENSE.txt
+* **Lizenz & Kontakt:** LICENSE.txt, Truman Sutanto
 
 ## Intended Use
 * **Primärer Zweck:** Binäre Klassifikation auf tabellarischen Daten (Schulung).
@@ -14,11 +14,11 @@ For additional information see the Model Card paper: Mitchell et al., "Model Car
 * **Out-of-Scope:** Vollautomatisierte Entscheidungen ohne menschliche Kontrolle sowie Daten mit abweichender Feature-Vorverarbeitung.
 
 ## Training Data
-* **Datensatz:** census.csv
+* **Datensatz:** Train-Split von census.csv
 * **Vorverarbeitung:** One-Hot-Encoding der kategorischen Features in numerische Arrays (`X_train`) und Binarisierung der Zielvariable (`y_train`).
 
 ## Evaluation Data
-* **Datensatz:** census.csv
+* **Datensatz:** Test-Split von census.csv
 * **Nutzung:** Encodierte Daten (`X`) für die Inferenz; unencodierter Original-DataFrame (`df`) zur lesbaren Auswertung einzelner Merkmals-Slices.
 
 ## Metrics
@@ -33,4 +33,4 @@ For additional information see the Model Card paper: Mitchell et al., "Model Car
 ## Caveats and Recommendations
 * **Nur unitarische Slices:** Aktuell werden Features einzeln ausgewertet; für eine tiefere Fairness-Analyse sollten zusätzlich Merkmalskombinationen (*intersectional results*) geprüft werden.
 * **Kleine Stichproben & `zero_division=1`:** Slices mit kleinem `sample_count` sind statistisch unsicher, und `zero_division=1` kann Metriken bei fehlenden positiven Fällen künstlich auf `1.0` setzen.
-* **Empfehlung:** Vor dem Produktiveinsatz Schwellenwerte (Thresholds) prüfen und schwach performende Sliceskonkreten gezielt nachschärfen.
+* **Empfehlung:** Vor dem Produktiveinsatz Schwellenwerte (Thresholds) prüfen und schwach performende Slices gezielt nachschärfen.
