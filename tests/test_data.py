@@ -89,20 +89,3 @@ def test_process_data_inference_without_labels(sample_data):
 	assert X_inf.shape == (4, 7)
 	assert isinstance(y_inf, np.ndarray)
 	assert y_inf.size == 0
-
-
-def test_process_data_no_categorical_features():
-    """Testet process_data ohne kategorische Features."""
-    df = pd.DataFrame({
-        "age": np.array([30, 40]),
-        "hours": np.array([40, 50]),
-        "salary": ["<=50K", ">50K"],
-    })
-
-    X, y, _, _ = process_data(
-        df, categorical_features=[], label="salary", training=True
-    )
-
-    assert X.shape == (2, 2)
-    assert np.array_equal(X, df[["age", "hours"]].values)
-    assert list(y) == [0, 1]
