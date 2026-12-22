@@ -183,6 +183,7 @@ screenshots/*.png
 screenshots/*.jpg
 screenshots/*.jpeg
 !screenshots/.gitkeep
+!screenshots/continuous_deployment.png
 
 # API keys and secrets
 *.key
