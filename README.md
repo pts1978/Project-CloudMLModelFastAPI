@@ -3,6 +3,48 @@ Cloud ML Model Deployment mit FastAPI
 Dieses Projekt demonstriert das Training, die Evaluierung und das Deployment eines Machine-Learning-Modells auf Basis des Census-Income-Datensatzes mithilfe von FastAPI, DVC und CI/CD-Pipelines (GitHub Actions & Render).
 
 Projektstruktur
+Project-CloudMLModelFastAPI-master/
+├── .github/
+│   ├── workflows/
+│   │   └── python-ci.yml
+│   └── dependabot.yml
+├── data/
+│   └── census.csv
+├── model/
+│   ├── .gitkeep
+│   ├── encoder.pkl
+│   ├── lb.pkl
+│   └── model.pkl
+├── screenshots/
+│   ├── .gitkeep
+│   ├── continuous_deployment.png
+│   ├── live_get.png
+│   └── live_post.png
+├── starter/
+│   ├── ml/
+│   │   ├── __init__.py
+│   │   ├── data.py
+│   │   └── model.py
+│   ├── __init__.py
+│   └── train_model.py
+├── tests/
+│   ├── test_api.py
+│   ├── test_data.py
+│   └── test_model.py
+├── .gitignore
+├── CODEOWNERS
+├── LICENSE.txt
+├── PYTHON_3_13_UPDATES.md
+├── README.md
+├── dvc_on_heroku_instructions.md
+├── main.py
+├── model_card.md
+├── project-todos.txt
+├── project-tree.txt
+├── requirements.txt
+├── sanitycheck.py
+├── setup.py
+└── slice_output.txt
 
 Code anzeigen
 Diagramm-SVG herunterladen
