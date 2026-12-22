@@ -31,10 +31,10 @@ HEUTE
 
 SPÄTER
 
-[ ] Tests
+[x ] Tests
     [x ] Unit-Tests für Datenverarbeitung / Modellfunktionen
     [x ] Slice-basierte Modellmetriken
-    [ ] API-Tests für den Endpoint
+    [x ] API-Tests für den Endpoint
 
 [ ] CI
     [ ] GitHub Actions Workflow anlegen oder prüfen
