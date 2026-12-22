@@ -15,14 +15,14 @@ HEUTE
     [x ] Precision / Recall / F1 berechnen
     [x ] Modell, Encoder und Label-Binarizer speichern
 
-[ ] starter/ml/data.py
-    [ ] testen
-    [ ] falls sklearn meckert: sparse_output=False vs. sparse=False prüfen
+[x ] starter/ml/data.py
+    [x ] testen
+    [x ] falls sklearn meckert: sparse_output=False vs. sparse=False prüfen
 
-[ ] Trainingslauf prüfen
-    [ ] läuft das Training ohne Fehler?
-    [ ] werden Modellartefakte korrekt gespeichert?
-    [ ] sind die Metriken plausibel?
+[x ] Trainingslauf prüfen
+    [x ] läuft das Training ohne Fehler?
+    [x ] werden Modellartefakte korrekt gespeichert?
+    [x ] sind die Metriken plausibel?
 
 [ ] main.py
     [ ] FastAPI-App vervollständigen
