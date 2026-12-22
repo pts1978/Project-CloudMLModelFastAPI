@@ -3,9 +3,9 @@ Checkliste nach Priorität
 
 HEUTE
 
-[ ] starter/ml/model.py
-    [ ] train_model(...) fertig machen
-    [ ] inference(...) fertig machen
+[x] starter/ml/model.py
+    [x] train_model(...) fertig machen
+    [x] inference(...) fertig machen
 
 [ ] starter/train_model.py
     [ ] fehlende Imports ergänzen
