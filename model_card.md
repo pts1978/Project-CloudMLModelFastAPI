@@ -1,6 +1,7 @@
 # Model Card
 
-For additional information see the Model Card paper: https://arxiv.org
+For additional information see the Model Card paper: Mitchell et al., "Model Cards for Model Reporting"
+
 
 ## Model Details
 * **Entwickler & Datum:** Truman Sutanto, Dez 2026
@@ -8,7 +9,7 @@ For additional information see the Model Card paper: https://arxiv.org
 * **Lizenz & Kontakt:** LICENSE.txt
 
 ## Intended Use
-* **Primärer Zweck:** Binäre Klassifikation auf tabellarischen Daten ([konkreten Anwendungsfall ergänzen]).
+* **Primärer Zweck:** Binäre Klassifikation auf tabellarischen Daten (Schulung).
 * **Zielgruppe:** Data Scientists und Stakeholder zur Bewertung von Modellgüte und Subgruppen-Fairness.
 * **Out-of-Scope:** Vollautomatisierte Entscheidungen ohne menschliche Kontrolle sowie Daten mit abweichender Feature-Vorverarbeitung.
 
@@ -32,4 +33,4 @@ For additional information see the Model Card paper: https://arxiv.org
 ## Caveats and Recommendations
 * **Nur unitarische Slices:** Aktuell werden Features einzeln ausgewertet; für eine tiefere Fairness-Analyse sollten zusätzlich Merkmalskombinationen (*intersectional results*) geprüft werden.
 * **Kleine Stichproben & `zero_division=1`:** Slices mit kleinem `sample_count` sind statistisch unsicher, und `zero_division=1` kann Metriken bei fehlenden positiven Fällen künstlich auf `1.0` setzen.
-* **Empfehlung:** Vor dem Produktiveinsatz Schwellenwerte (Thresholds) prüfen und schwach performende Slices gezielt nachschärfen.
+* **Empfehlung:** Vor dem Produktiveinsatz Schwellenwerte (Thresholds) prüfen und schwach performende Sliceskonkreten gezielt nachschärfen.
