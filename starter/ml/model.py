@@ -1,111 +1,79 @@
-import numpy as np
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import fbeta_score, precision_score, recall_score
+# Script to train machine learning model.
+from pathlib import Path
+import pickle
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from starter.ml.data import process_data
+from starter.ml.model import (
+    compute_model_metrics,
+    compute_slice_metrics,
+    inference,
+    train_model,
+)
 
+# Load the data from the project root.
+data_path = Path(__file__).resolve().parents[1] / "data" / "census.csv"
+data = pd.read_csv(data_path, skipinitialspace=True)
 
-def train_model(X_train, y_train):
-    """
-    Trains a machine learning model and returns it.
+# Optional: use K-fold cross validation instead of a train-test split.
+train, test = train_test_split(data, test_size=0.20, random_state=42)
 
-    Inputs
-    ------
-    X_train : np.ndarray
-        Training data.
-    y_train : np.ndarray
-        Labels.
-    Returns
-    -------
-    model : RandomForestClassifier
-        Trained machine learning model.
-    """
-    model = RandomForestClassifier(random_state=42)
-    model.fit(X_train, y_train)
+cat_features = [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country",
+]
 
-    return model
+X_train, y_train, encoder, lb = process_data(
+    train, categorical_features=cat_features, label="salary", training=True
+)
 
+# Process the test data with the process_data function.
+X_test, y_test, _, _ = process_data(
+    test,
+    categorical_features=cat_features,
+    label="salary",
+    training=False,
+    encoder=encoder,
+    lb=lb,
+)
 
-def compute_model_metrics(y, preds):
-    """
-    Validates the trained machine learning model using precision, recall, and
-    F1.
+# Train and save a model.
+model = train_model(X_train, y_train)
 
-    Inputs
-    ------
-    y : np.ndarray
-        Known labels, binarized.
-    preds : np.ndarray
-        Predicted labels, binarized.
-    Returns
-    -------
-    precision : float
-    recall : float
-    fbeta : float
-    """
-    fbeta = fbeta_score(y, preds, beta=1, zero_division=1)
-    precision = precision_score(y, preds, zero_division=1)
-    recall = recall_score(y, preds, zero_division=1)
-    return precision, recall, fbeta
+# Evaluate the model on the test set.
+preds = inference(model, X_test)
+precision, recall, fbeta = compute_model_metrics(y_test, preds)
+print(f"Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {fbeta:.4f}")
 
+# Compute and save slice metrics.
+slice_metrics = compute_slice_metrics(test, cat_features, y_test, preds)
 
-def inference(model, X):
-    """
-    Run model inferences and return the predictions.
+output_path = Path.cwd() / "slice_output.txt"
+with open(output_path, "w", encoding="utf-8") as f:
+    for feature, categories in slice_metrics.items():
+        f.write(f"=== Feature: {feature} ===\n")
+        for category, metrics in categories.items():
+            f.write(
+                f"  {category} (n={metrics['sample_count']}): "
+                f"Precision={metrics['precision']:.4f}, "
+                f"Recall={metrics['recall']:.4f}, "
+                f"F1={metrics['f1']:.4f}\n"
+            )
+        f.write("\n")
 
-    Inputs
-    ------
-    model : RandomForestClassifier
-        Trained machine learning model.
-    X : np.ndarray
-        Data used for prediction.
-    Returns
-    -------
-    preds : np.ndarray
-        Predictions from the model.
-    """
-    preds = model.predict(X)
-    return preds
+# Save model, encoder, and label binarizer.
+model_dir = Path.cwd() / "model"
+model_dir.mkdir(exist_ok=True)
 
-
-def compute_slice_metrics(df, slice_features, y, preds):
-    """
-    Berechnet Precision, Recall und F1-Score für jeden Wert innerhalb der
-    angegebenen Features (Slices).
-
-    Inputs
-    ------
-    df : pd.DataFrame
-        Der originale Test-DataFrame (vor dem One-Hot-Encoding, damit
-        Kategorien lesbar sind).
-    slice_features : list of str
-        Liste der Spaltennamen, nach denen gesliced werden soll.
-    y : np.ndarray
-        Wahre Labels (binarisiert).
-    preds : np.ndarray
-        Vorhergesagte Labels (binarisiert).
-
-    Returns
-    -------
-    slice_metrics : dict
-        Verschachteltes Dictionary mit den Metriken pro Feature und Kategorie.
-    """
-    slice_metrics = {}
-
-    for feature in slice_features:
-        slice_metrics[feature] = {}
-        for category in df[feature].unique():
-            # Index-Maske für den aktuellen Slice erstellen
-            mask = (df[feature] == category).values
-
-            # Nur berechnen, wenn Daten für diesen Slice vorhanden sind
-            if np.sum(mask) > 0:
-                precision, recall, fbeta = compute_model_metrics(
-                    y[mask], preds[mask]
-                )
-                slice_metrics[feature][category] = {
-                    "sample_count": int(np.sum(mask)),
-                    "precision": precision,
-                    "recall": recall,
-                    "f1": fbeta,
-                }
-
-    return slice_metrics
+with open(model_dir / "model.pkl", "wb") as f:
+    pickle.dump(model, f)
+with open(model_dir / "encoder.pkl", "wb") as f:
+    pickle.dump(encoder, f)
+with open(model_dir / "lb.pkl", "wb") as f:
+    pickle.dump(lb, f)

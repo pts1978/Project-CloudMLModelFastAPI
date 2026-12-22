@@ -38,7 +38,7 @@ SPÄTER
 
 [ ] CI
     [x ] GitHub Actions Workflow anlegen oder prüfen
-    [ ] Linting und Tests automatisch ausführen lassen
+    [x ] Linting und Tests automatisch ausführen lassen
 
 [ ] Deployment
     [ ] App deployen
