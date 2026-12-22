@@ -54,7 +54,7 @@ VOR ABGABE
     [x ] Setup-Anleitung
     [x ] wie man trainiert
     [x ] wie man die API startet
-    [ ] Beispielrequest / Beispielresponse
+    [x ] Beispielrequest / Beispielresponse
     [x ] Link zur deployed App, falls gefordert
 
 [ ] Abschlusscheck
@@ -62,6 +62,6 @@ VOR ABGABE
     [x ] laufen Tests?
     [x ] läuft API lokal?
     [x ] läuft CI?
-    [ ] funktioniert Deployment?
-    [ ] ist README vollständig?
-    [ ] sind alle geforderten Artefakte im Repo?
+    [x ] funktioniert Deployment?
+    [x ] ist README vollständig?
+    [x ] sind alle geforderten Artefakte im Repo?
