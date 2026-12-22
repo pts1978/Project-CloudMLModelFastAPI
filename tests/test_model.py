@@ -94,3 +94,4 @@ def test_inference_output_shape_and_values(dummy_data):
     assert preds.shape == (len(X),)
     # Prüft, ob nur gültige binäre Klassen (0 oder 1) vorhergesagt wurden
     assert set(np.unique(preds)).issubset({0, 1})
+    

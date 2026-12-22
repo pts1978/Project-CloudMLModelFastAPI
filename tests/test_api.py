@@ -76,3 +76,4 @@ def test_predict_invalid_payload(client):
     }
     response = client.post("/predict", json=incomplete_payload)
     assert response.status_code == 422
+    
