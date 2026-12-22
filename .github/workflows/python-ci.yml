@@ -32,4 +32,4 @@ jobs:
         run: flake8 .
 
       - name: Tests mit pytest ausführen
-        run: pytest
+        run: pytest -m pytest

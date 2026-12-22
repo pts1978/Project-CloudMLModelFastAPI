@@ -37,7 +37,7 @@ SPÄTER
     [x ] API-Tests für den Endpoint
 
 [ ] CI
-    [ ] GitHub Actions Workflow anlegen oder prüfen
+    [x ] GitHub Actions Workflow anlegen oder prüfen
     [ ] Linting und Tests automatisch ausführen lassen
 
 [ ] Deployment

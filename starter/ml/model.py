@@ -1,7 +1,7 @@
-from sklearn.metrics import fbeta_score, precision_score, recall_score
-import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import fbeta_score, precision_score, recall_score
+
 
 def train_model(X_train, y_train):
     """
@@ -18,7 +18,6 @@ def train_model(X_train, y_train):
     model : RandomForestClassifier
         Trained machine learning model.
     """
-
     model = RandomForestClassifier(random_state=42)
     model.fit(X_train, y_train)
 
@@ -49,7 +48,8 @@ def compute_model_metrics(y, preds):
 
 
 def inference(model, X):
-    """ Run model inferences and return the predictions.
+    """
+    Run model inferences and return the predictions.
 
     Inputs
     ------
@@ -64,15 +64,18 @@ def inference(model, X):
     """
     preds = model.predict(X)
     return preds
-    
+
+
 def compute_slice_metrics(df, slice_features, y, preds):
     """
-    Berechnet Precision, Recall und F1-Score für jeden Wert innerhalb der angegebenen Features (Slices).
+    Berechnet Precision, Recall und F1-Score für jeden Wert innerhalb der
+    angegebenen Features (Slices).
 
     Inputs
     ------
     df : pd.DataFrame
-        Der originale Test-DataFrame (vor dem One-Hot-Encoding, damit Kategorien lesbar sind).
+        Der originale Test-DataFrame (vor dem One-Hot-Encoding, damit
+        Kategorien lesbar sind).
     slice_features : list of str
         Liste der Spaltennamen, nach denen gesliced werden soll.
     y : np.ndarray
@@ -92,15 +95,17 @@ def compute_slice_metrics(df, slice_features, y, preds):
         for category in df[feature].unique():
             # Index-Maske für den aktuellen Slice erstellen
             mask = (df[feature] == category).values
-            
+
             # Nur berechnen, wenn Daten für diesen Slice vorhanden sind
             if np.sum(mask) > 0:
-                precision, recall, fbeta = compute_model_metrics(y[mask], preds[mask])
+                precision, recall, fbeta = compute_model_metrics(
+                    y[mask], preds[mask]
+                )
                 slice_metrics[feature][category] = {
                     "sample_count": int(np.sum(mask)),
                     "precision": precision,
                     "recall": recall,
-                    "f1": fbeta
+                    "f1": fbeta,
                 }
-                
+
     return slice_metrics
