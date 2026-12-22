@@ -1,15 +1,13 @@
 # Script to train machine learning model.
 
 from pathlib import Path
-
 import pickle
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from starter.ml.data import process_data
-
-# Add the necessary imports for the starter code.
-from starter.ml.model import train_model, compute_model_metrics, inference
+from starter.ml.model import compute_model_metrics, inference, train_model
 
 # Load the data from the project root.
 data_path = Path(__file__).resolve().parents[1] / "data" / "census.csv"
@@ -28,6 +26,7 @@ cat_features = [
     "sex",
     "native-country",
 ]
+
 X_train, y_train, encoder, lb = process_data(
     train, categorical_features=cat_features, label="salary", training=True
 )
