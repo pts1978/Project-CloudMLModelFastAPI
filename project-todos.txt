@@ -58,10 +58,10 @@ VOR ABGABE
     [ ] Link zur deployed App, falls gefordert
 
 [ ] Abschlusscheck
-    [ ] läuft Training lokal?
-    [ ] laufen Tests?
-    [ ] läuft API lokal?
-    [ ] läuft CI?
+    [x ] läuft Training lokal?
+    [x ] laufen Tests?
+    [x ] läuft API lokal?
+    [x ] läuft CI?
     [ ] funktioniert Deployment?
     [ ] ist README vollständig?
     [ ] sind alle geforderten Artefakte im Repo?
