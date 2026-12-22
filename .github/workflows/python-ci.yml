@@ -29,7 +29,7 @@ jobs:
           python -m pip install -e .
 
       - name: Linting mit flake8 ausführen
-        run: flake8 .
+        run: python -m flake8 .
 
       - name: Tests mit pytest ausführen
-        run: pytest -m pytest
+        run: python -m pytest
