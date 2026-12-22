@@ -4,8 +4,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import NotFittedError
 from sklearn.utils.validation import check_is_fitted
 
-# Ersetze 'dein_modul' mit dem tatsächlichen Dateinamen (ohne .py)
-from starter.ml.model import train_model, compute_model_metrics, inference
+from starter.ml.model import compute_model_metrics, inference, train_model
 
 
 @pytest.fixture
@@ -17,7 +16,7 @@ def dummy_data():
         [0.9, 0.1],
         [0.8, 0.2],
         [0.15, 1.0],
-        [0.85, 0.15]
+        [0.85, 0.15],
     ])
     y = np.array([0, 0, 1, 1, 0, 1])
     return X, y
@@ -29,7 +28,7 @@ def test_train_model_returns_fitted_rf(dummy_data):
     model = train_model(X, y)
 
     assert isinstance(model, RandomForestClassifier)
-    # Prüft, ob das Modell tatsächlich trainiert (.fit) wurde (wirft sonst NotFittedError)
+    # Prüft, ob das Modell tatsächlich trainiert (.fit) wurde
     try:
         check_is_fitted(model)
     except NotFittedError:
@@ -37,7 +36,7 @@ def test_train_model_returns_fitted_rf(dummy_data):
 
 
 def test_train_model_invalid_input():
-    """Prüft, ob bei inkonsistenten Dimensionen von X und y ein ValueError geworfen wird."""
+    """Prüft ValueError bei inkonsistenten Dimensionen von X und y."""
     X = np.array([[1, 2], [3, 4]])
     y = np.array([0])  # Falsche Länge
 
@@ -58,8 +57,8 @@ def test_compute_model_metrics_perfect():
 
 
 def test_compute_model_metrics_partial():
-    """Prüft die genaue Berechnung von Precision, Recall und F1 bei gemischten Ergebnissen."""
-    # TP = 1, FP = 1, FN = 1, TN = 1 -> Precision = 0.5, Recall = 0.5, F1 = 0.5
+    """Prüft Precision, Recall und F1 bei gemischten Ergebnissen."""
+    # TP=1, FP=1, FN=1, TN=1 -> Precision=0.5, Recall=0.5, F1=0.5
     y_true = np.array([1, 1, 0, 0])
     y_pred = np.array([1, 0, 1, 0])
 
@@ -74,7 +73,7 @@ def test_compute_model_metrics_partial():
 
 
 def test_compute_model_metrics_zero_division():
-    """Prüft das konfigurierte Verhalten (zero_division=1), wenn keine positiven Vorhersagen existieren."""
+    """Prüft zero_division=1, wenn keine positiven Vorhersagen existieren."""
     y_true = np.array([0, 0, 1, 1])
     y_pred = np.array([0, 0, 0, 0])  # Keine 1 vorhergesagt -> TP + FP = 0
 
@@ -95,3 +94,4 @@ def test_inference_output_shape_and_values(dummy_data):
     assert preds.shape == (len(X),)
     # Prüft, ob nur gültige binäre Klassen (0 oder 1) vorhergesagt wurden
     assert set(np.unique(preds)).issubset({0, 1})
+
