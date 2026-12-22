@@ -36,26 +36,26 @@ SPÄTER
     [x ] Slice-basierte Modellmetriken
     [x ] API-Tests für den Endpoint
 
-[ ] CI
+[x ] CI
     [x ] GitHub Actions Workflow anlegen oder prüfen
     [x ] Linting und Tests automatisch ausführen lassen
 
-[ ] Deployment
-    [ ] App deployen
-    [ ] prüfen, ob der öffentliche Endpoint antwortet
+[x ] Deployment
+    [x ] App deployen
+    [x ] prüfen, ob der öffentliche Endpoint antwortet
 
-[ ] screenshots/
-    [ ] nötige Screenshots für Deployment / API / CI ablegen, falls verlangt
+[x ] screenshots/
+    [x ] nötige Screenshots für Deployment / API / CI ablegen, falls verlangt
 
 VOR ABGABE
 
-[ ] README.md
-    [ ] Projektbeschreibung
-    [ ] Setup-Anleitung
-    [ ] wie man trainiert
-    [ ] wie man die API startet
+[x ] README.md
+    [x ] Projektbeschreibung
+    [x ] Setup-Anleitung
+    [x ] wie man trainiert
+    [x ] wie man die API startet
     [ ] Beispielrequest / Beispielresponse
-    [ ] Link zur deployed App, falls gefordert
+    [x ] Link zur deployed App, falls gefordert
 
 [ ] Abschlusscheck
     [x ] läuft Training lokal?
