@@ -32,7 +32,7 @@ HEUTE
 SPÄTER
 
 [ ] Tests
-    [ ] Unit-Tests für Datenverarbeitung / Modellfunktionen
+    [x ] Unit-Tests für Datenverarbeitung / Modellfunktionen
     [ ] Slice-basierte Modellmetriken
     [ ] API-Tests für den Endpoint
 
