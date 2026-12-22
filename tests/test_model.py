@@ -5,7 +5,7 @@ from sklearn.exceptions import NotFittedError
 from sklearn.utils.validation import check_is_fitted
 
 # Ersetze 'dein_modul' mit dem tatsächlichen Dateinamen (ohne .py)
-from dein_modul import train_model, compute_model_metrics, inference
+from model import train_model, compute_model_metrics, inference
 
 
 @pytest.fixture
