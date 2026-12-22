@@ -33,7 +33,7 @@ SPÄTER
 
 [ ] Tests
     [x ] Unit-Tests für Datenverarbeitung / Modellfunktionen
-    [ ] Slice-basierte Modellmetriken
+    [x ] Slice-basierte Modellmetriken
     [ ] API-Tests für den Endpoint
 
 [ ] CI
