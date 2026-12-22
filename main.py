@@ -23,6 +23,7 @@ cat_features = [
     "native-country",
 ]
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Pfade passend zu deinem train_model.py (Ordner "model" im Root)
@@ -40,17 +41,21 @@ async def lifespan(app: FastAPI):
     yield
     ml_artifacts.clear()
 
+
 app = FastAPI(title="Census Salary Prediction API", lifespan=lifespan)
 
+
 # Pydantic-Modell für die 14 Features des Census-Datensatzes
-# 'alias' sorgt dafür, dass JSON-Keys mit Bindestrich (z. B. "marital-status") akzeptiert werden
+# 'alias' sorgt dafür, dass JSON-Keys mit Bindestrich akzeptiert werden
 class CensusData(BaseModel):
     age: int = Field(..., example=39)
     workclass: str = Field(..., example="State-gov")
     fnlgt: int = Field(..., example=77516)
     education: str = Field(..., example="Bachelors")
     education_num: int = Field(..., alias="education-num", example=13)
-    marital_status: str = Field(..., alias="marital-status", example="Never-married")
+    marital_status: str = Field(
+        ..., alias="marital-status", example="Never-married"
+    )
     occupation: str = Field(..., example="Adm-clerical")
     relationship: str = Field(..., example="Not-in-family")
     race: str = Field(..., example="White")
@@ -58,28 +63,35 @@ class CensusData(BaseModel):
     capital_gain: int = Field(..., alias="capital-gain", example=2174)
     capital_loss: int = Field(..., alias="capital-loss", example=0)
     hours_per_week: int = Field(..., alias="hours-per-week", example=40)
-    native_country: str = Field(..., alias="native-country", example="United-States")
+    native_country: str = Field(
+        ..., alias="native-country", example="United-States"
+    )
 
     class Config:
         populate_by_name = True
+
 
 @app.get("/")
 def health_check():
     return {
         "message": "Willkommen zur Census Salary Prediction API!",
-        "artifacts_loaded": len(ml_artifacts) == 3
+        "artifacts_loaded": len(ml_artifacts) == 3,
     }
+
 
 @app.post("/predict")
 def predict(data: CensusData):
     if len(ml_artifacts) < 3:
-        raise HTTPException(status_code=503, detail="Modell-Artefakte nicht vollständig geladen.")
+        raise HTTPException(
+            status_code=503,
+            detail="Modell-Artefakte nicht vollständig geladen.",
+        )
 
-    # 1. Input mit Original-Spaltennamen (inkl. Bindestriche) in einen DataFrame umwandeln
+    # 1. Input mit Original-Spaltennamen in einen DataFrame umwandeln
     input_dict = data.model_dump(by_alias=True)
     df = pd.DataFrame([input_dict])
 
-    # 2. Daten mit deiner Funktion & gespeichertem Encoder aufbereiten (label=None, da Prediction)
+    # 2. Daten mit Funktion & gespeichertem Encoder aufbereiten
     X, _, _, _ = process_data(
         df,
         categorical_features=cat_features,
@@ -89,7 +101,7 @@ def predict(data: CensusData):
         lb=ml_artifacts["lb"],
     )
 
-    # 3. Vorhersage berechnen und mit LabelBinarizer wieder in Text ("<=50K" / ">50K") umwandeln
+    # 3. Vorhersage berechnen und wieder in Text umwandeln
     preds = inference(ml_artifacts["model"], X)
     prediction_label = ml_artifacts["lb"].inverse_transform(preds)[0]
 
