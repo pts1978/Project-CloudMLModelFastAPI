@@ -189,3 +189,7 @@ screenshots/*.jpeg
 *.pem
 secrets.json
 config.ini
+
+# Shell scripts
+*.sh
+*.bash
