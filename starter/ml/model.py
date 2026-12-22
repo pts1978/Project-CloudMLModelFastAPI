@@ -5,13 +5,6 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from starter.ml.data import process_data
 
-# Load the data from the project root.
-data_path = Path(__file__).resolve().parents[1] / "data" / "census.csv"
-data = pd.read_csv(data_path, skipinitialspace=True)
-
-# Optional: use K-fold cross validation instead of a train-test split.
-train, test = train_test_split(data, test_size=0.20, random_state=42)
-
 cat_features = [
     "workclass",
     "education",
