@@ -4,12 +4,6 @@ import pickle
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from starter.ml.data import process_data
-from starter.ml.model import (
-    compute_model_metrics,
-    compute_slice_metrics,
-    inference,
-    train_model,
-)
 
 # Load the data from the project root.
 data_path = Path(__file__).resolve().parents[1] / "data" / "census.csv"
